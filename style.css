@@ -1,0 +1,232 @@
+:root {
+    --bg-color: #fdf2f8;
+    /* Very light pink background */
+    --primary-color: #f472b6;
+    /* Pink */
+    --secondary-color: #c084fc;
+    /* Purple */
+    --accent-color: #34d399;
+    /* Mint Green */
+    --text-color: #4b5563;
+    /* Gray */
+    --board-bg: #ffffff;
+    --snake-head: #d946ef;
+    /* Fuchsia */
+    --snake-body: #f0abfc;
+    /* Light Purple */
+    --food-color: #f87171;
+    /* Red/Pastel Red */
+    --overlay-bg: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    text-align: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(244, 114, 182, 0.15);
+    /* Soft pink shadow */
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 0px #fbcfe8;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.canvas-wrapper {
+    position: relative;
+    display: inline-block;
+    border: 4px solid var(--secondary-color);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+canvas {
+    background-color: var(--board-bg);
+    display: block;
+    /* Optional: subtle grid pattern */
+    background-image: linear-gradient(#f3f4f6 1px, transparent 1px),
+        linear-gradient(90deg, #f3f4f6 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.overlay h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+.overlay p {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    transition: transform 0.1s, background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    background-color: var(--snake-head);
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.controls-hint {
+    margin-top: 1rem;
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+/* Store Styles */
+.header-row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.store-btn-container {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+#store-btn {
+    background-color: #f59e0b;
+    /* Amber/Gold */
+    font-size: 1rem;
+    padding: 8px 16px;
+    box-shadow: 0 4px #d97706;
+}
+
+#store-btn:active {
+    box-shadow: 0 0 #d97706;
+    transform: translateY(4px);
+}
+
+.currency-display {
+    font-size: 0.9rem;
+    color: #d97706;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+/* Store Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 300px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border: 4px solid var(--primary-color);
+}
+
+.modal-title {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.blind-box {
+    background-color: #f3f4f6;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    border: 2px dashed #cbd5e1;
+    transition: transform 0.2s;
+}
+
+.blind-box:hover {
+    transform: scale(1.05);
+    border-color: var(--primary-color);
+}
+
+.price-tag {
+    display: block;
+    font-size: 1.2rem;
+    color: #d97706;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+.close-btn {
+    background-color: #9ca3af;
+    margin-top: 1rem;
+}

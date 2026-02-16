@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agnes Snake Game 🐍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="header-row">
+            <h1>Agnes Snake Game 🐍</h1>
+            <div class="store-btn-container">
+                <button id="store-btn">🏪 Store</button>
+                <div class="currency-display">¥<span id="currency">0</span></div>
+            </div>
+        </div>
+
+        <div class="score-board">
+            <span>Score: <span id="score">0</span></span>
+            <span>High Score: <span id="high-score">0</span></span>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            <div id="game-overlay" class="overlay hidden">
+                <h2 id="overlay-title">Game Over!</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="restart-btn">Play Again</button>
+            </div>
+        </div>
+        <div class="controls-hint">
+            <p>Use ⬆️ ⬇️ ⬅️ ➡️ or <strong>Swipe</strong> to move</p>
+            <button id="mute-btn" class="secondary-btn">🔊 Music On</button>
+        </div>
+    </div>
+
+    <!-- Store Modal -->
+    <div id="store-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="blind-box" id="buy-box-btn">
+                <div style="font-size: 3rem;">❓</div>
+                <span class="price-tag">Cost: ¥<span id="box-cost">10</span></span>
+            </div>
+            <p id="store-message">Win different colors!</p>
+            <button class="close-btn" id="close-store-btn">Close</button>
+        </div>
+    </div>
+    <script src="sound.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
